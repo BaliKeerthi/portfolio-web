@@ -1,34 +1,55 @@
+// Import required React hooks
 import { useState, useEffect } from "react";
-import "./App.css";
+import "./App.css"; // Import CSS styling
 
 function App() {
+
+  // =========================
+  // State to track active section in navbar
+  // =========================
   const [active, setActive] = useState("home");
 
+  // =========================
+  // Scroll Effect for Active Navbar Highlight
+  // =========================
   useEffect(() => {
+
+    // Select all section elements
     const sections = document.querySelectorAll("section");
+
+    // Function to check scroll position
     const handleScroll = () => {
       sections.forEach((section) => {
         const top = section.offsetTop - 150;
+
+        // Update active section based on scroll position
         if (window.scrollY >= top) {
           setActive(section.id);
         }
       });
     };
+
+    // Add scroll event listener
     window.addEventListener("scroll", handleScroll);
+
   }, []);
 
+  // =========================
+  // Contact Form Submit Handler
+  // =========================
   const handleSubmit = (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Prevent page reload
     alert("Message sent successfully!");
   };
 
   return (
     <>
-      {/* Navbar */}
+      {/* ================= NAVBAR ================= */}
       <header>
         <nav className="navbar">
           <h2 className="logo">Bali Keerthi</h2>
           <ul>
+            {/* Active class changes based on scroll */}
             <li><a href="#home" className={active==="home"?"active":""}>Home</a></li>
             <li><a href="#about" className={active==="about"?"active":""}>About</a></li>
             <li><a href="#projects" className={active==="projects"?"active":""}>Projects</a></li>
@@ -37,7 +58,7 @@ function App() {
         </nav>
       </header>
 
-      {/* Home */}
+      {/* ================= HOME SECTION ================= */}
       <section id="home" className="section home">
         <div className="home-content">
           <img src="/profile.png" alt="Profile" className="profile" />
@@ -46,6 +67,8 @@ function App() {
             Computer Science Engineer | Front-End Developer | React Enthusiast  
             Passionate about building responsive and interactive web applications.
           </p>
+
+          {/* Resume + GitHub Buttons */}
           <div className="buttons">
             <a href="/resume.pdf" target="_blank" className="btn">Download Resume</a>
             <a href="https://github.com/BaliKeerthi" target="_blank" className="btn-outline">GitHub</a>
@@ -53,24 +76,18 @@ function App() {
         </div>
       </section>
 
-      {/* About */}
+      {/* ================= ABOUT SECTION ================= */}
       <section id="about" className="section">
         <h2>About Me</h2>
+
         <p className="about-text">
-         I am a dedicated and motivated Computer Science Engineering graduate
+          I am a dedicated and motivated Computer Science Engineering graduate
           from Raghu Institute of Technology with a CGPA of 8.74. I have strong
           interest in front-end development and interactive web applications.
           I enjoy transforming ideas into real-world digital solutions.
-          <br /><br />
-          My academic journey strengthened my problem-solving skills and
-          analytical thinking. Through hands-on projects like AI Chatbot,
-          Student Management System, and Interactive Calendar App, I developed
-          expertise in JavaScript, Angular, and dynamic UI design.
-          <br /><br />
-          I believe in continuous learning, teamwork, and maintaining a
-          positive mindset while solving complex challenges.
         </p>
 
+        {/* About Cards */}
         <div className="grid">
           <div className="card">
             <h3>Education</h3>
@@ -95,46 +112,50 @@ function App() {
         </div>
       </section>
 
-    {/* ================= Projects Section ================= */}
-<section id="projects" className="projects-section">
-  <h2 className="section-title">My Projects</h2>
+      {/* ================= PROJECTS SECTION ================= */}
+      <section id="projects" className="projects-section">
+        <h2 className="section-title">My Projects</h2>
 
-  <div className="projects-grid">
+        <div className="projects-grid">
 
-    <ProjectCard 
-      title="Enhancing Tourist Satisfaction with Conversational AI Chatbot"
-      description="Developed a QA chatbot combining retrieval-based and generative approaches. Used Sentence Transformers, Cosine Similarity, and LLM for semantic search and response generation to improve user engagement."
-      images={["/project1.png","/project1b.png","/project1c.png"]}
-    />
+          {/* Project 1 */}
+          <ProjectCard 
+            title="Enhancing Tourist Satisfaction with Conversational AI Chatbot"
+            description="Developed a QA chatbot combining retrieval-based and generative approaches."
+            images={["/project1.png","/project1b.png","/project1c.png"]}
+          />
 
-    <ProjectCard 
-      title="Student Information Management System"
-      description="Built a web-based application to manage student records with Add, Edit, Delete functionality using XML as data source and JavaScript validation for improved user experience."
-      images={["/project2.png","/project2b.png","/project2c.png"]}
-    />
+          {/* Project 2 */}
+          <ProjectCard 
+            title="Student Information Management System"
+            description="Web application to manage student records with Add, Edit, Delete functionality."
+            images={["/project2.png","/project2b.png","/project2c.png"]}
+          />
 
-    <ProjectCard 
-      title="Interactive Calendar Application"
-      description="Designed a Google Calendar–like web app with month navigation, event management using JSON data, and color-coded overlapping events with responsive grid layout."
-      images={["/project3.png","/project3b.png","/project3c.png"]}
-    />
+          {/* Project 3 */}
+          <ProjectCard 
+            title="Interactive Calendar Application"
+            description="Google Calendar–like web app with event management and responsive layout."
+            images={["/project3.png","/project3b.png","/project3c.png"]}
+          />
 
-  </div>
-</section>
+        </div>
+      </section>
 
-      {/* Contact */}
+      {/* ================= CONTACT SECTION ================= */}
       <section id="contact" className="section">
         <h2>Contact Me</h2>
 
+        {/* Contact Form */}
         <form onSubmit={handleSubmit} className="contact-form">
           <input type="text" placeholder="Your Name" required />
           <input type="email" placeholder="Your Email" required />
           <input type="text" placeholder="Subject" required />
           <textarea placeholder="Message" required></textarea>
           <button className="btn">Send Message</button>
-          
         </form>
 
+        {/* Contact Info */}
         <div className="contact-info">
           <p>📞 9652212707</p>
           <p>📧 keerthi.bali2004@gmail.com</p>
@@ -142,6 +163,7 @@ function App() {
         </div>
       </section>
 
+      {/* ================= FOOTER ================= */}
       <footer>
         © 2026 Bali Keerthi | All Rights Reserved
       </footer>
@@ -150,13 +172,20 @@ function App() {
 }
 
 
+// =========================
+// Reusable Project Card Component
+// =========================
 function ProjectCard({ title, description, images }) {
+
+  // State to track current image index
   const [index, setIndex] = useState(0);
 
+  // Go to next image
   const nextImage = () => {
     setIndex((prev) => (prev + 1) % images.length);
   };
 
+  // Go to previous image
   const prevImage = () => {
     setIndex((prev) => (prev - 1 + images.length) % images.length);
   };
@@ -165,6 +194,8 @@ function ProjectCard({ title, description, images }) {
     <div className="project-card">
       <div className="image-container">
         <img src={images[index]} alt="project" />
+
+        {/* Slider Buttons */}
         <button type="button" className="prev" onClick={prevImage}>❮</button>
         <button type="button" className="next" onClick={nextImage}>❯</button>
       </div>
